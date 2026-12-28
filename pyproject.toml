@@ -58,6 +58,12 @@ packages = ["src/waterforge"]
 include = ["src/waterforge", "tests", "docs", "examples", "README.md", "LICENSE",
            "pyproject.toml", "uv.lock"]
 
+# owa-epanet has no wheel for Windows or Python 3.13+, so uv builds it from source, and it doesn't
+# pin its build tools. scikit-build 1.0 (2026-12-02) breaks that build: it fails on Windows, and
+# on Linux libepanet2.so is left out.
+[tool.uv]
+build-constraint-dependencies = ["scikit-build<1"]
+
 [dependency-groups]
 dev = [
     "hypothesis>=6.100",
